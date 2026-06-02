@@ -1,0 +1,58 @@
+# This section defines how the collector receives telemetry.
+receivers:
+
+  # This enables OTLP receiving.
+  otlp:
+
+    # This defines OTLP protocols.
+    protocols:
+
+      # This enables OTLP over gRPC.
+      grpc:
+
+        # This listens for traces on port 4317.
+        endpoint: 0.0.0.0:4317
+
+      # This enables OTLP over HTTP.
+      http:
+
+        # This listens for traces on port 4318.
+        endpoint: 0.0.0.0:4318
+
+
+# This section defines where the collector sends telemetry.
+exporters:
+
+  # This prints received traces in the collector logs for debugging.
+  logging:
+
+    # This prints detailed span data.
+    verbosity: detailed
+
+  # This sends traces to Jaeger using OTLP.
+  otlp/jaeger:
+
+    # This sends traces to the Jaeger container using Docker DNS.
+    endpoint: jaeger:4317
+
+    # This disables TLS because this is local Docker traffic.
+    tls:
+
+      # This allows insecure local gRPC.
+      insecure: true
+
+
+# This section connects receivers to exporters.
+service:
+
+  # This defines telemetry pipelines.
+  pipelines:
+
+    # This pipeline handles traces.
+    traces:
+
+      # This receives traces from Django.
+      receivers: [otlp]
+
+      # This prints traces and sends them to Jaeger.
+      exporters: [logging, otlp/jaeger]

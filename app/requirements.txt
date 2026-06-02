@@ -1,0 +1,8 @@
+Django
+python-json-logger
+prometheus-client
+opentelemetry-api
+opentelemetry-sdk
+opentelemetry-instrumentation-django
+opentelemetry-exporter-otlp
+psycopg2-binary

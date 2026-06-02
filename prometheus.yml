@@ -1,0 +1,16 @@
+# This tells Prometheus how often to collect metrics.
+global:
+  scrape_interval: 5s
+
+# This tells Prometheus which apps to collect metrics from.
+scrape_configs:
+
+  # This is the name of the Django metrics job.
+  - job_name: "django"
+
+    # This is the metrics URL path inside Django.
+    metrics_path: "/metrics/"
+
+    # This tells Prometheus where Django is running inside Docker.
+    static_configs:
+      - targets: ["django:8000"]
